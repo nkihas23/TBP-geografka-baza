@@ -1,10 +1,12 @@
 import express from "express"
 import { checkDatabase } from "./db.js"
+import authRouter from "./routes/auth.routes.js"
 
 const app = express()
 
 app.disable("x-powered-by")
 app.use(express.json({limit: "100kb"}))
+app.use("/api/auth", authRouter)
 
 app.get("/api/health", (_req, res) => {
   res.json({
@@ -35,5 +37,23 @@ app.use((_req, res) => {
     message: "Ruta ne postoji"
   })
 })
+
+app.use((error, _req, res, _next) => {
+  console.error('API pogreška:', error.message);
+
+  const status =
+    Number.isInteger(error.status) &&
+    error.status >= 400 &&
+    error.status < 500
+      ? error.status
+      : 500;
+
+  res.status(status).json({
+    message:
+      status < 500
+        ? 'Neispravan zahtjev'
+        : 'Dogodila se pogreška na serveru',
+  });
+});
 
 export default app;
