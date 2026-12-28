@@ -106,3 +106,5 @@ BEGIN
   ORDER BY g.grupa_id NULLS LAST, g.id;
 END;
 $$;
+
+COMMIT;
