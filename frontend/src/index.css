@@ -1,0 +1,4 @@
+@layer theme, base, leaflet, components, utilities;
+
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css" layer(leaflet);
