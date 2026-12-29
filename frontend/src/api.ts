@@ -31,7 +31,7 @@ export async function apiRequest<T>(path:string, options: RequestInit = {}): Pro
       "message" in data &&
       typeof data.message === "string" ? data.message : `API zahtjev nije uspio (${response.status})`;
 
-    throw new Error(message);
+    throw new ApiError(message, response.status);
   }
 
   if(data === null){
@@ -40,4 +40,26 @@ export async function apiRequest<T>(path:string, options: RequestInit = {}): Pro
 
   return data as T;
 
+}
+
+export class ApiError extends Error{
+  status: number;
+
+  constructor(message:string, status:number){
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+export function porukaGreske(error: unknown): string {
+  if (error instanceof DOMException && error.name === "TimeoutError") {
+    return "Poslužitelj nije odgovorio na vrijeme. Pokušaj ponovno.";
+  }
+
+  if (error instanceof TypeError) {
+    return "Nije moguće povezati se s poslužiteljem.";
+  }
+
+  return error instanceof Error ? error.message : "Dogodila se neočekivana pogreška.";
 }
