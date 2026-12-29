@@ -1,12 +1,21 @@
 import express from "express"
 import { checkDatabase } from "./db.js"
 import authRouter from "./routes/auth.routes.js"
+import lokacijeRouter from './routes/lokacije.routes.js';
+import putovanjaRouter from './routes/putovanja.routes.js';
+import posjetiRouter from './routes/posjeti.routes.js';
+import prostorRouter from './routes/prostor.routes.js';
 
 const app = express()
 
 app.disable("x-powered-by")
 app.use(express.json({limit: "100kb"}))
+
 app.use("/api/auth", authRouter)
+app.use('/api/lokacije', lokacijeRouter);
+app.use('/api/putovanja', putovanjaRouter);
+app.use('/api/posjeti', posjetiRouter);
+app.use('/api/prostor', prostorRouter);
 
 app.get("/api/health", (_req, res) => {
   res.json({
