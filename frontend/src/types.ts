@@ -19,3 +19,13 @@ export type Lokacija = {
   regija: string | null;
   najblizi_grad: string | null;
 };
+
+export type Tocka = {
+  latitude: number;
+  longitude: number;
+};
+
+export type UnosLokacije = Tocka & {
+  naziv: string;
+  opis: string | null;
+};

@@ -1,21 +1,27 @@
 import { useEffect } from "react";
 import { icon, latLngBounds } from "leaflet";
 import {
+  CircleMarker,
   MapContainer,
   Marker,
   Popup,
   TileLayer,
+  Tooltip,
   useMap,
+  useMapEvents,
 } from "react-leaflet";
 
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
-import type { Lokacija } from "../types";
+import type { Lokacija, Tocka } from "../types";
 
 type Props = {
   lokacije: Lokacija[];
+  odabranaTocka: Tocka | null;
+  onOdabir: (tocka: Tocka) => void;
+  zakljucano: boolean;
 };
 
 const ikonaLokacije = icon({
@@ -28,7 +34,7 @@ const ikonaLokacije = icon({
   shadowSize: [41, 41],
 });
 
-function PrilagodiPogled({lokacije}:Props){
+function PrilagodiPogled({lokacije}:{lokacije:Lokacija[]}) {
   const karta = useMap();
 
   useEffect(() => {
@@ -60,7 +66,70 @@ function PrilagodiPogled({lokacije}:Props){
   return null;
 }
 
-export default function Karta({lokacije}:Props){
+type OdabirProps={
+  odabranaTocka: Tocka|null;
+  onOdabir: (tocka:Tocka) => void;
+  zakljucano: boolean;
+}
+
+function OdabirTocke({odabranaTocka, onOdabir, zakljucano}: OdabirProps){
+  const karta = useMapEvents({
+    click(event) {
+      if (zakljucano) return;
+
+      const tocka = event.latlng.wrap();
+
+      onOdabir({
+        latitude: tocka.lat,
+        longitude: tocka.lng,
+      });
+    },
+
+    keydown(event) {
+      if (
+        zakljucano ||
+        event.originalEvent.key !== "Enter" ||
+        event.originalEvent.target !== karta.getContainer()
+      ) {
+        return;
+      }
+
+      event.originalEvent.preventDefault();
+
+      const tocka = karta.getCenter().wrap();
+
+      onOdabir({
+        latitude: tocka.lat,
+        longitude: tocka.lng,
+      });
+    },
+  });
+
+  if (!odabranaTocka) return null;
+
+  return (
+    <CircleMarker
+      center={[
+        odabranaTocka.latitude,
+        odabranaTocka.longitude,
+      ]}
+      radius={10}
+      interactive={false}
+      pathOptions={{
+        color: "#92400e",
+        fillColor: "#fbbf24",
+        fillOpacity: 0.9,
+        weight: 3,
+      }}
+    >
+      <Tooltip permanent direction="top">
+        Nova lokacija — nije spremljena
+      </Tooltip>
+    </CircleMarker>
+  );
+}
+
+export default function Karta({lokacije, odabranaTocka, onOdabir, zakljucano}:Props){
   return(
     <MapContainer
       center={[45.815, 15.9819]}
@@ -76,6 +145,12 @@ export default function Karta({lokacije}:Props){
       />
 
       <PrilagodiPogled lokacije={lokacije} />
+
+      <OdabirTocke
+      odabranaTocka={odabranaTocka}
+      onOdabir={onOdabir}
+      zakljucano={zakljucano}
+    />
 
       {lokacije.map((lokacija) => (
         <Marker
