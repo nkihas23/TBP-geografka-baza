@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { ApiError, apiRequest, porukaGreske } from "../api";
+import { ApiError, apiRequest, porukaGreske } from "../../api";
 import Karta from "./Karta";
 import type {
   Lokacija,
   Sesija,
   Tocka,
   UnosLokacije,
-} from "../types";
+} from "../../types";
 import ObrazacLokacije from "./ObrazacLokacije";
 
 type Props = {

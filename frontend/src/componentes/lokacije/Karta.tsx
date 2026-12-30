@@ -15,7 +15,7 @@ import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
-import type { Lokacija, Tocka } from "../types";
+import type { Lokacija, Tocka } from "../../types";
 
 type Props = {
   lokacije: Lokacija[];

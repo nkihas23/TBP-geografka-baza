@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { ApiError, apiRequest, porukaGreske } from "../api";
-import type { Lokacija, Putovanje, Sesija } from "../types";
+import { ApiError, apiRequest, porukaGreske } from "../../api";
+import type { Lokacija, Putovanje, Sesija } from "../../types";
 import PosjetiPutovanja from "./PosjetiPutovanja";
 
 type Props = {

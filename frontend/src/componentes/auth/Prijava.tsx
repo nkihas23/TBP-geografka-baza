@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { Sesija } from "../types"
-import { apiRequest, porukaGreske } from "../api";
+import type { Sesija } from "../../types"
+import { apiRequest, porukaGreske } from "../../api";
 
 type Props = {
   onUspjeh: (sesija:Sesija) => void;

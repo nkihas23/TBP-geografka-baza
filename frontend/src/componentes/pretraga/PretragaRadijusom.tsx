@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { ApiError, apiRequest, porukaGreske } from "../api";
+import { ApiError, apiRequest, porukaGreske } from "../../api";
 import type {
   LokacijaURadijusu,
   RezultatRadijusa,
   Sesija,
   Tocka,
-} from "../types";
+} from "../../types";
 import KartaRadijusa from "./KartaRadijusa";
 
 type Props = {

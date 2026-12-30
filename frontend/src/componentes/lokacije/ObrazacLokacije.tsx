@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { FormEvent } from "react";
-import type { Tocka, UnosLokacije } from "../types";
+import type { Tocka, UnosLokacije } from "../../types";
 
 type Props = {
   tocka: Tocka;

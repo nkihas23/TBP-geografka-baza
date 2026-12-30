@@ -9,7 +9,7 @@ import {
   useMap,
   useMapEvents,
 } from "react-leaflet";
-import type { RezultatRadijusa, Tocka } from "../types";
+import type { RezultatRadijusa, Tocka } from "../../types";
 
 type Props = {
   srediste: Tocka | null;

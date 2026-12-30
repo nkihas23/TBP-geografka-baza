@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import Prijava from "./componentes/Prijava";
-import PregledLokacija from "./componentes/PregledLokacija";
 import type { Sesija } from "./types";
-import PretragaRadijusom from "./componentes/PretragaRadijusom";
-import Putovanja from "./componentes/Putovanja";
+import Prijava from "./componentes/auth/Prijava";
+import PretragaRadijusom from "./componentes/pretraga/PretragaRadijusom";
+import Putovanja from "./componentes/putovanja/Putovanja";
+import PregledLokacija from "./componentes/lokacije/PregledLokacija";
 
 const KLJUC_SESIJE = "geo-evidencija-sesija";
 
