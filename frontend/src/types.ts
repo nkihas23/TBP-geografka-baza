@@ -59,3 +59,39 @@ export type Posjet = {
   redoslijed_u_danu: number;
   biljeska: string | null;
 };
+
+export type GeoPosjet = {
+  type: "Feature";
+  id: string;
+  geometry: {
+    type: "Point";
+    coordinates: [number, number];
+  };
+  properties: {
+    tip: "posjet";
+    naziv: string;
+    datum_posjeta: string;
+    redoslijed_u_danu: number;
+    biljeska: string | null;
+  };
+};
+
+export type GeoLinijaPutovanja = {
+  type: "Feature";
+  id: string;
+  geometry: {
+    type: "LineString";
+    coordinates: [number, number][];
+  };
+  properties: {
+    tip: "linija_putovanja";
+    broj_posjeta: number;
+    broj_lokacija: number;
+    duljina_m: number;
+  };
+};
+
+export type GeoJSONPutovanja = {
+  type: "FeatureCollection";
+  features: (GeoPosjet | GeoLinijaPutovanja)[];
+};

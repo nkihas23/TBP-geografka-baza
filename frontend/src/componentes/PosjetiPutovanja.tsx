@@ -7,6 +7,7 @@ import type {
   Putovanje,
   Sesija,
 } from "../types";
+import KartaPutovanja from "./KartaPutovanja";
 
 type Props = {
   sesija: Sesija;
@@ -41,6 +42,7 @@ export default function PosjetiPutovanja({
   const [greska, setGreska] = useState("");
   const [obavijest, setObavijest] = useState("");
   const [osvjezenje, setOsvjezenje] = useState(0);
+  const [verzijeKarte, setVerzijeKarte] = useState(0);
 
   const spremanjeRef = useRef<AbortController | null>(null);
 
@@ -100,6 +102,7 @@ export default function PosjetiPutovanja({
     setObavijest("");
     setUcitavanje(true);
     setOsvjezenje((vrijednost) => vrijednost + 1);
+    setVerzijeKarte((vrijednost) => vrijednost + 1);
   }
 
   async function dodajPosjet(event: FormEvent<HTMLFormElement>) {
@@ -158,6 +161,7 @@ export default function PosjetiPutovanja({
 
       obrazac.reset();
       setObavijest("Posjet je dodan.");
+      setVerzijeKarte((vrijednost) => vrijednost + 1)
     } catch (error) {
       if (controller.signal.aborted) return;
 
@@ -197,6 +201,13 @@ export default function PosjetiPutovanja({
       {putovanje.opis && (
         <p className="mt-3">{putovanje.opis}</p>
       )}
+
+      <KartaPutovanja
+        key={`${putovanje.id}-${verzijeKarte}`}
+        sesija={sesija}
+        putovanjeId={putovanje.id}
+        onOdjava={onOdjava}
+      />
 
       <button
         type="button"
