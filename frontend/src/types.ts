@@ -29,3 +29,33 @@ export type UnosLokacije = Tocka & {
   naziv: string;
   opis: string | null;
 };
+
+export type LokacijaURadijusu = Tocka & {
+  id: string;
+  naziv: string;
+  udaljenost_m: number;
+};
+
+export type RezultatRadijusa = {
+  srediste: Tocka;
+  radijusM: number;
+  lokacije: LokacijaURadijusu[];
+};
+
+export type Putovanje = {
+  id: string;
+  naziv: string;
+  opis: string | null;
+  datum_pocetka: string;
+  datum_zavrsetka: string;
+};
+
+export type Posjet = {
+  id: string;
+  lokacija_id: string;
+  naziv_lokacije: string;
+  putovanje_id: string | null;
+  datum_posjeta: string;
+  redoslijed_u_danu: number;
+  biljeska: string | null;
+};

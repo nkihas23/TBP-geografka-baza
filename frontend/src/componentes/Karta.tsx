@@ -134,9 +134,9 @@ export default function Karta({lokacije, odabranaTocka, onOdabir, zakljucano}:Pr
     <MapContainer
       center={[45.815, 15.9819]}
       zoom={7}
-      scrollWheelZoom={false}
-      zoomAnimation={false}
-      fadeAnimation={false}
+      scrollWheelZoom={true}
+      zoomAnimation={true}
+      fadeAnimation={true}
       className="h-[65dvh] min-h-96 w-full lg:h-[75dvh] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-700"
     >
       <TileLayer

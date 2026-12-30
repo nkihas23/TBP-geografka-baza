@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import Prijava from "./componentes/Prijava";
 import PregledLokacija from "./componentes/PregledLokacija";
 import type { Sesija } from "./types";
+import PretragaRadijusom from "./componentes/PretragaRadijusom";
+import Putovanja from "./componentes/Putovanja";
 
 const KLJUC_SESIJE = "geo-evidencija-sesija";
 
@@ -36,12 +38,19 @@ function ucitajSesiju(): Sesija | null {
 export default function App() {
   const [sesija, setSesija] = useState<Sesija | null>(ucitajSesiju);
   const [obavijest, setObavijest] = useState("");
+  const [prikaz, setPrikaz] = useState<"lokacije" | "radijus" | "putovanja">("lokacije");
 
   useEffect(() => {
+    const naslovi = {
+      lokacije: "Moje lokacije",
+      radijus: "Pretraga po radijusu",
+      putovanja: "Moja putovanja",
+    };
+
     document.title = sesija
-      ? "Moje lokacije | Geo evidencija"
+      ? `${naslovi[prikaz]} | Geo evidencija`
       : "Prijava | Geo evidencija";
-  }, [sesija]);
+  }, [sesija, prikaz]);
 
   useEffect(() => {
   try {
@@ -61,6 +70,7 @@ export default function App() {
   const odjava = useCallback((poruka = "") => {
     setSesija(null);
     setObavijest(poruka);
+    setPrikaz("lokacije");
   }, []);
 
   if (!sesija) {
@@ -72,11 +82,35 @@ export default function App() {
     );
   }
 
+  if(prikaz === "radijus"){
+    return(
+      <PretragaRadijusom
+        key={sesija.token}
+        sesija={sesija}
+        onOdjava={odjava}
+        onNatrag={() => setPrikaz("lokacije")}
+      />
+    )
+  }
+
+  if(prikaz === "putovanja"){
+    return(
+      <Putovanja
+        key={sesija.token}
+        sesija={sesija}
+        onOdjava={odjava}
+        onNatrag={() => setPrikaz("lokacije")}
+      />
+    )
+  }
+
   return (
     <PregledLokacija
       key={sesija.token}
       sesija={sesija}
       onOdjava={odjava}
+      onPretraga={() => setPrikaz("radijus")}
+      onPutovanja={() => setPrikaz("putovanja")}
     />
   );
 }

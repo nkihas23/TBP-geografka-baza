@@ -12,9 +12,11 @@ import ObrazacLokacije from "./ObrazacLokacije";
 type Props = {
   sesija: Sesija;
   onOdjava: (poruka?: string) => void;
+  onPretraga: () => void;
+  onPutovanja: () => void;
 };
 
-export default function PregledLokacija({ sesija, onOdjava }: Props) {
+export default function PregledLokacija({ sesija, onOdjava, onPretraga, onPutovanja }: Props) {
   const [lokacije, setLokacije] = useState<Lokacija[]>([]);
   const [ucitavanje, setUcitavanje] = useState(true);
   const [greska, setGreska] = useState("");
@@ -272,6 +274,15 @@ export default function PregledLokacija({ sesija, onOdjava }: Props) {
             </p>
           </div>
 
+          <div className="flex gap-2">
+            <button type="button" onClick={onPretraga} disabled={zauzeto} className="min-h-12 rounded-lg bg-emerald-700 px-4 font-medium text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-60">
+              Pretraga po radijusu
+            </button>
+            <button type="button" onClick={onPutovanja} disabled={zauzeto} className="min-h-12 rounded-lg bg-emerald-700 px-4 font-medium text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-60">
+              Putovanja
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => onOdjava()}
@@ -283,7 +294,11 @@ export default function PregledLokacija({ sesija, onOdjava }: Props) {
       </header>
 
       <main className="mx-auto grid max-w-7xl gap-5 p-4 sm:p-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-        <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-5">
+        <section
+          tabIndex={0}
+          aria-labelledby="naslov-popisa-lokacija"
+          className="max-h-[75dvh] min-w-0 overflow-y-scroll overscroll-contain rounded-xl border border-slate-200 bg-white p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+        >
           {odabranaTocka && (
             <ObrazacLokacije
               tocka={odabranaTocka}
@@ -298,7 +313,7 @@ export default function PregledLokacija({ sesija, onOdjava }: Props) {
             {obavijest}
           </p>
 
-          <h2 className="text-lg font-semibold">Popis lokacija</h2>
+          <h2 id="naslov-popisa-lokacija" className="text-lg font-semibold">Popis lokacija</h2>
 
           <button
             type="button"
@@ -372,8 +387,6 @@ export default function PregledLokacija({ sesija, onOdjava }: Props) {
         </section>
 
         <section className="min-w-0">
-          <h2 className="mb-3 text-lg font-semibold">Karta lokacija</h2>
-
           <div className="isolate overflow-hidden rounded-xl border border-slate-300" ref={kartaRef}>
             <Karta lokacije={lokacije} odabranaTocka={odabranaTocka} onOdabir={odaberiTocku} zakljucano={zauzeto} />
           </div>
