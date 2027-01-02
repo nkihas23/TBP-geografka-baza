@@ -4,6 +4,7 @@ import Prijava from "./componentes/auth/Prijava";
 import PretragaRadijusom from "./componentes/pretraga/PretragaRadijusom";
 import Putovanja from "./componentes/putovanja/Putovanja";
 import PregledLokacija from "./componentes/lokacije/PregledLokacija";
+import Statistika from "./componentes/statistika/Statistika";
 
 const KLJUC_SESIJE = "geo-evidencija-sesija";
 
@@ -38,13 +39,14 @@ function ucitajSesiju(): Sesija | null {
 export default function App() {
   const [sesija, setSesija] = useState<Sesija | null>(ucitajSesiju);
   const [obavijest, setObavijest] = useState("");
-  const [prikaz, setPrikaz] = useState<"lokacije" | "radijus" | "putovanja">("lokacije");
+  const [prikaz, setPrikaz] = useState<"lokacije" | "radijus" | "putovanja" | "statistika">("lokacije");
 
   useEffect(() => {
     const naslovi = {
       lokacije: "Moje lokacije",
       radijus: "Pretraga po radijusu",
       putovanja: "Moja putovanja",
+      statistika: "Statistika",
     };
 
     document.title = sesija
@@ -104,6 +106,17 @@ export default function App() {
     )
   }
 
+  if (prikaz === "statistika") {
+  return (
+    <Statistika
+      key={sesija.token}
+      sesija={sesija}
+      onOdjava={odjava}
+      onNatrag={() => setPrikaz("lokacije")}
+    />
+  );
+}
+
   return (
     <PregledLokacija
       key={sesija.token}
@@ -111,6 +124,7 @@ export default function App() {
       onOdjava={odjava}
       onPretraga={() => setPrikaz("radijus")}
       onPutovanja={() => setPrikaz("putovanja")}
+      onStatistika={() => setPrikaz("statistika")}
     />
   );
 }
