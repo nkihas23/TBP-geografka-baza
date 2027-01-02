@@ -5,6 +5,7 @@ import PretragaRadijusom from "./componentes/pretraga/PretragaRadijusom";
 import Putovanja from "./componentes/putovanja/Putovanja";
 import PregledLokacija from "./componentes/lokacije/PregledLokacija";
 import Statistika from "./componentes/statistika/Statistika";
+import GrupiranjeLokacija from "./componentes/grupiranje/GrupiranjeLokacija";
 
 const KLJUC_SESIJE = "geo-evidencija-sesija";
 
@@ -39,7 +40,7 @@ function ucitajSesiju(): Sesija | null {
 export default function App() {
   const [sesija, setSesija] = useState<Sesija | null>(ucitajSesiju);
   const [obavijest, setObavijest] = useState("");
-  const [prikaz, setPrikaz] = useState<"lokacije" | "radijus" | "putovanja" | "statistika">("lokacije");
+  const [prikaz, setPrikaz] = useState<"lokacije" | "radijus" | "putovanja" | "statistika" | "grupiranje">("lokacije");
 
   useEffect(() => {
     const naslovi = {
@@ -47,6 +48,7 @@ export default function App() {
       radijus: "Pretraga po radijusu",
       putovanja: "Moja putovanja",
       statistika: "Statistika",
+      grupiranje: "Grupiranje lokacija",
     };
 
     document.title = sesija
@@ -107,15 +109,26 @@ export default function App() {
   }
 
   if (prikaz === "statistika") {
-  return (
-    <Statistika
-      key={sesija.token}
-      sesija={sesija}
-      onOdjava={odjava}
-      onNatrag={() => setPrikaz("lokacije")}
-    />
-  );
-}
+    return (
+      <Statistika
+        key={sesija.token}
+        sesija={sesija}
+        onOdjava={odjava}
+        onNatrag={() => setPrikaz("lokacije")}
+      />
+    );
+  }
+
+  if (prikaz === "grupiranje") {
+    return (
+      <GrupiranjeLokacija
+        key={sesija.token}
+        sesija={sesija}
+        onOdjava={odjava}
+        onNatrag={() => setPrikaz("lokacije")}
+      />
+    );
+  }
 
   return (
     <PregledLokacija
@@ -125,6 +138,7 @@ export default function App() {
       onPretraga={() => setPrikaz("radijus")}
       onPutovanja={() => setPrikaz("putovanja")}
       onStatistika={() => setPrikaz("statistika")}
+      onGrupiranje={() => setPrikaz("grupiranje")}
     />
   );
 }

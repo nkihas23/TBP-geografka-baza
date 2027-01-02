@@ -161,8 +161,7 @@ export default function Statistika({sesija, onOdjava, onNatrag}:Props){
 
       <main className="mx-auto max-w-7xl space-y-5 p-4 sm:p-6">
         <p className="text-slate-600">
-          Statistika svih tvojih evidentiranih posjeta.
-          Spremljene lokacije bez posjeta nisu uključene.
+          Statistika svih tvojih evidentiranih posjeta. Spremljene lokacije bez posjeta nisu uključene.
         </p>
 
         <div role="alert">
@@ -229,10 +228,7 @@ export default function Statistika({sesija, onOdjava, onNatrag}:Props){
               </dl>
 
               <p className="mt-4 text-sm text-slate-600">
-                Baza zbraja udaljenosti između uzastopnih posjeta
-                unutar svakog putovanja. Ne povezuje različita
-                putovanja. Rezultat ne predstavlja cestovnu
-                ni stvarno prijeđenu udaljenost.
+                Baza zbraja udaljenosti između uzastopnih posjeta unutar svakog putovanja. Ne povezuje različita putovanja. Rezultat ne predstavlja cestovnu ni stvarno prijeđenu udaljenost.
               </p>
             </section>
 
@@ -242,8 +238,7 @@ export default function Statistika({sesija, onOdjava, onNatrag}:Props){
               </h2>
 
               <p className="mt-2 text-sm text-slate-600">
-                Svaka različita posjećena lokacija sudjeluje jednom.
-                Ponovljeni posjeti istoj lokaciji ne mijenjaju središte.
+                Svaka različita posjećena lokacija sudjeluje jednom. Ponovljeni posjeti istoj lokaciji ne mijenjaju središte.
               </p>
 
               {podaci.srediste.geometry ? (

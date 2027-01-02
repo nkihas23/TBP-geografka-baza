@@ -15,9 +15,10 @@ type Props = {
   onPretraga: () => void;
   onPutovanja: () => void;
   onStatistika: () => void;
+  onGrupiranje: () => void;
 };
 
-export default function PregledLokacija({ sesija, onOdjava, onPretraga, onPutovanja, onStatistika }: Props) {
+export default function PregledLokacija({ sesija, onOdjava, onPretraga, onPutovanja, onStatistika, onGrupiranje }: Props) {
   const [lokacije, setLokacije] = useState<Lokacija[]>([]);
   const [ucitavanje, setUcitavanje] = useState(true);
   const [greska, setGreska] = useState("");
@@ -284,6 +285,9 @@ export default function PregledLokacija({ sesija, onOdjava, onPretraga, onPutova
             </button>
             <button type="button" onClick={onStatistika} disabled={zauzeto} className="min-h-12 rounded-lg bg-emerald-700 px-4 font-medium text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-60">
               Statistika
+            </button>
+            <button type="button" onClick={onGrupiranje} disabled={zauzeto} className="min-h-12 rounded-lg bg-emerald-700 px-4 font-medium text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-60">
+              Grupiranje
             </button>
           </div>
 
